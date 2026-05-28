@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: irfan-rag-pgvector-pdf
+  datasource:
+    url: jdbc:postgresql://localhost:5555/postgres-db
+    username: admin
+    password: password
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        model: gpt-4
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 1536
+        max-document-batch-size: 10000 # Optional: Maximum number of documents per batch
