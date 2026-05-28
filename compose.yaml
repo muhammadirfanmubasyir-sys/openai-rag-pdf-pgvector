@@ -13,19 +13,4 @@ services:
     ports:
       - "5555:5555"
     command: -p 5555
-    restart: always    
-  inventory:
-    container_name: inventory
-    image: postgres
-    pull_policy: missing
-    environment:
-      POSTGRES_DB: inventory-service
-      POSTGRES_USER: admin
-      POSTGRES_PASSWORD: password
-      PG_DATA: /data/postgres
-    volumes:
-      - ./postgres-inventory:/data/postgres
-    ports:
-      - "5434:5434"
-    command: -p 5434
     restart: always
