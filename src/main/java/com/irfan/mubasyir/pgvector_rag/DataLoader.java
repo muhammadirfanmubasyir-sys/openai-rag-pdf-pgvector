@@ -12,8 +12,10 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class DataLoader {
-    private final VectorStore vectorStore;
-    private final JdbcClient jdbcClient;
+    private VectorStore vectorStore = null;
+    private JdbcClient jdbcClient  = null;
+
+    private TokenTextSplitter tokenTextSplitter = null;
 
     @Value("classpath:/spring-boot.pdf")
     private Resource pdfResource;
@@ -21,6 +23,10 @@ public class DataLoader {
     public DataLoader(VectorStore vectorStore, JdbcClient jdbcClient) {
         this.vectorStore = vectorStore;
         this.jdbcClient = jdbcClient;
+    }
+
+    public DataLoader(TokenTextSplitter tokenTextSplitter) {
+        this.tokenTextSplitter = tokenTextSplitter;
     }
 
     @PostConstruct
@@ -41,8 +47,7 @@ public class DataLoader {
             PagePdfDocumentReader reader
                     = new PagePdfDocumentReader(pdfResource, config);
 
-            var textSplitter = new TokenTextSplitter();
-            vectorStore.accept(textSplitter.split(reader.get()));
+            vectorStore.accept(this.tokenTextSplitter.split(reader.get()));
 
             System.out.println("Application is ready to serve the request");
         }
